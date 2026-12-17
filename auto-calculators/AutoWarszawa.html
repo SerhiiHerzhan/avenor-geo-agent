@@ -1,0 +1,55 @@
+<!doctype html><html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Auto • Warszawa | Avenor Cars × KupAuto24</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:970px;background:#eff4fa;color:#102747;font:16px/1.5 system-ui;padding:4vw}header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}strong{color:#155ae1}h1{font-size:clamp(28px,5vw,47px);letter-spacing:-.04em;line-height:1.13}button,select,input,a{font:inherit;border:1px solid #ccd8e7;border-radius:10px;padding:11px;background:white;color:inherit}button,a,select{cursor:pointer}nav button{flex:auto;font-weight:600}button[aria-pressed=true],a{background:#1255da;color:white;border-color:transparent}main{display:grid;grid-template-columns:1.2fr 1fr;margin:18px 0;gap:14px}section,aside{background:white;border-radius:21px;padding:clamp(18px,3vw,32px)}aside{background:#092443;color:white}label,input{display:block;width:100%}input{margin:4px 0 14px;font-weight:600}small{display:block;opacity:.84}output{font:bold  clamp(26px,4vw,39px) system-ui;display:block;margin:10px 0;color:#78ebce}aside p{border-top:1px solid #36506b;padding-top:14px}a{text-decoration:none}footer{justify-content:flex-start}#note{color:#415778} @media(max-width:680px){main{grid-template-columns:1fr}nav button{font-size:14px;padding:8px}header{font-size:14px}}
+</style>
+<header><b><strong>AVENOR CARS</strong> × KupAuto24</b><select aria-label="Language"><option>PL</option><option>UA</option><option>RU</option><option>EN</option></select></header>
+<h1></h1><nav></nav><main><section></section><aside aria-live="polite"></aside></main><footer><a href="https://kupauto24.pl/">KupAuto24 ↗</a><a href="https://avenorcars.pl/">Avenor Cars ↗</a></footer><p id="note"></p>
+<script>
+const lines=[
+'Naprawić czy sprzedać? |Ремонтувати чи продати?|Ремонтировать или продать?|Repair or sell?',
+'Skup|Викуп|Выкуп|Buyout','Naprawa|Ремонт|Ремонт|Repair','Porównanie|Порівняння|Сравнение|Compare',
+'Cena sprzedaży po naprawie|Ціна продажу після ремонту|Цена продажи после ремонта|Sale price after repair',
+'Koszt naprawy|Вартість ремонту|Стоимость ремонта|Repair cost',
+'Transport i przygotowanie|Доставка та підготовка|Доставка и подготовка|Transport and preparation',
+'Rezerwa i marża kupującego|Резерв і маржа покупця|Резерв и маржа покупателя|Buyer reserve and margin',
+'Godziny pracy|Години роботи|Часы работы|Labour hours','Stawka za godzinę|Ставка за годину|Ставка за час|Hourly rate','Części|Запчастини|Запчасти|Parts',
+'Inne koszty naprawy|Інші витрати на ремонт|Другие расходы на ремонт|Other repair costs',
+'Oferta za auto bez naprawy (netto po kosztach)|На руки за авто без ремонту|На руки за авто без ремонта|As-is proceeds after costs',
+'Dodatkowe koszty sprzedaży po naprawie|Додаткові витрати на продаж після ремонту|Доп. расходы на продажу после ремонта|Extra sale costs after repair',
+'Symulacja ceny skupu|Орієнтовна ціна викупу|Расчётная цена выкупа|Simulated buyout price',
+'Robocizna|Робота|Работа|Labour','Po naprawie zostaje|Після ремонту залишиться|После ремонта останется|Net proceeds after repair',
+'Więcej po naprawie|Вигода після ремонту|Выгода после ремонта|Gain from repair','Więcej bez naprawy|Вигода без ремонту|Выгода без ремонта|Gain from selling as is',
+'Ten sam wynik|Однаковий результат|Одинаковый результат|Break-even',
+'Przykład • wpisz własne dane|Приклад • введіть свої дані|Пример • введите свои данные|Example • enter your figures',
+'Obliczenia na podstawie wpisanych kwot. Bez danych rynkowych. Wynik nie jest ofertą. Dane pozostają na urządzeniu.|Розрахунок за введеними сумами без ринкової бази. Результат не є пропозицією. Дані залишаються на пристрої.|Расчёт по введённым суммам без рыночной базы. Результат не является предложением выкупа. Данные остаются на устройстве.|Based on your inputs without market data. This is not an offer. Data stays on your device.',
+'Uzupełnij pola liczbami ≥ 0|Введіть числа ≥ 0|Заполните поля числами ≥ 0|Enter numbers ≥ 0',
+'Koszty i rezerwa wyczerpują wartość auta|Витрати й резерв вичерпують вартість авто|Расходы и резерв исчерпывают стоимость авто|Costs and reserve exhaust the car value',
+'Przenieś koszt do obu obliczeń|Перенести вартість в обидва розрахунки|Перенести стоимость в оба расчёта|Apply cost to both calculations',
+'Graniczny koszt naprawy|Гранична вартість ремонту|Предельная стоимость ремонта|Break-even repair cost',
+'Brak opłacalnego wariantu naprawy|Ремонт невигідний навіть без оплати|Даже бесплатный ремонт невыгоден|Even free repair loses money'
+]
+const $=s=>document.querySelector(s),t=i=>lines[i].split('|')[$('select').selectedIndex],money=n=>new Intl.NumberFormat('pl-PL',{maximumFractionDigits:2}).format(n)+' zł'
+let mode=0,values=[,,,,19000,2500,800,2500,4,250,1500,0,13200,0]
+const fields=[[4,5,6,7],[8,9,10,11],[4,5,12,13]]
+function draw(){
+$('h1').textContent=t(0)
+$('#note').textContent=t(21)
+$('nav').innerHTML=[0,1,2].map(i=>'<button aria-pressed="'+(mode===i)+'" onclick="mode='+i+';draw()">'+t(i+1)+'</button>').join('')
+$('section').innerHTML='<small>'+t(20)+'</small><br>'+fields[mode].map(i=>'<label>'+t(i)+(i===8?'':' (zł)')+'<input type="number" step=".01" min="0" max="'+(i===8?10000:10000000)+'" value="'+values[i]+'" oninput="values['+i+']=this.value;calc()"></label>').join('')
+calc()}
+function calc(){
+const box=$('aside')
+if([...document.querySelectorAll('input')].some(e=>!e.value||!e.validity.valid)){box.textContent=t(22);return}
+const [,,,,price,repair,prep,reserve,hours,rate,parts,other,offer,extra]=values.map(Number)
+const round=x=>Math.round(x*100)/100
+const labour=round(hours*rate), total=round(labour+parts+other), bid=round(price-repair-prep-reserve), net=round(price-repair-extra), diff=round(net-offer), limit=round(price-extra-offer)
+const show=(i,n)=>t(i)+'<output>'+money(n)+'</output>'
+box.innerHTML='<small>WARSZAWA &nbsp; / &nbsp; PLN</small><br>' + [
+bid>0?show(14,bid):t(23),
+show(5,total)+'<p>'+t(15)+' · '+money(labour)+'</p><button id="apply">'+t(24)+'</button>',
+show(diff>0?17:diff<0?18:19,Math.abs(diff))+'<p>'+t(16)+' · '+money(net)+'</p><p>'+(limit<0?t(26):t(25)+' · '+money(limit))+'</p>'
+][mode]
+if(mode===1)$('#apply').onclick=()=>{values[5]=total;mode=2;draw()}
+}
+$('select').onchange=draw;draw()
+</script></html>
